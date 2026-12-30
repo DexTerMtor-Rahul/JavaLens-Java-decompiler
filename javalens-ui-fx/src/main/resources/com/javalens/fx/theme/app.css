@@ -1,0 +1,452 @@
+/* JavaLens on top of AtlantaFX Primer. ${...} are design tokens (DesignTokens.java); -jl-... and
+   -color-... are the active palette (ThemePalette.java). Colours are never written here directly. */
+
+.root {
+  -fx-font-family: "${font-text}";
+  -fx-font-size: ${font-body}px;
+  -fx-background-color: -color-bg-inset;
+}
+
+.label, .button, .menu-button, .toggle-button, .check-box { -fx-ellipsis-string: "…"; }
+
+/* ---------------------------------------------------------------- text */
+
+.text, Text { -fx-font-smoothing-type: ${smoothing}; }
+
+/* Semibold starts at the body size: at 12 px and 125% scaling the dot of the "i" melts into its stem. */
+
+.jl-page { -fx-font-family: "${font-text} SemiBold"; -fx-font-size: ${font-page}px; }
+.jl-dialog-title { -fx-font-family: "${font-text} SemiBold"; -fx-font-size: ${font-dialog}px; }
+.jl-title { -fx-font-family: "${font-text} SemiBold"; -fx-font-size: ${font-title}px; }
+.jl-strong { -fx-font-family: "${font-text} SemiBold"; }
+.jl-muted { -fx-text-fill: -color-fg-muted; }
+.jl-caption { -fx-font-size: ${font-caption}px; -fx-text-fill: -color-fg-muted; }
+.jl-section { -fx-font-family: "${font-text} SemiBold"; -fx-font-size: ${font-body}px; -fx-text-fill: -color-fg-muted; }
+.jl-code { -fx-font-family: "${font-code}"; }
+.jl-fault { -fx-font-size: ${font-caption}px; -fx-text-fill: -color-danger-fg; }
+
+/* ---------------------------------------------------------------- icons, badges, chips */
+
+.jl-icon > .shape { -fx-stroke: -jl-icon; -fx-fill: transparent; }
+.jl-icon.active > .shape { -fx-stroke: -jl-icon-active; }
+.jl-icon.muted > .shape { -fx-stroke: -jl-icon-muted; }
+.jl-icon.success > .shape { -fx-stroke: -color-success-fg; }
+.jl-icon.warning > .shape { -fx-stroke: -color-warning-fg; }
+.jl-icon.danger > .shape { -fx-stroke: -color-danger-fg; }
+.jl-icon.on-accent > .shape { -fx-stroke: -color-fg-emphasis; }
+
+.jl-badge { -fx-background-radius: ${s1}; -fx-background-insets: 1; -fx-background-color: -jl-badge-other; }
+.jl-badge > .text { -fx-fill: -jl-on-badge; -fx-font-family: "${font-text} SemiBold"; -fx-font-size: 10px; }
+.jl-badge.kind-class { -fx-background-color: -jl-badge-class; }
+.jl-badge.kind-interface { -fx-background-color: -jl-badge-interface; }
+.jl-badge.kind-enum { -fx-background-color: -jl-badge-enum; }
+.jl-badge.kind-annotation { -fx-background-color: -jl-badge-annotation; }
+.jl-badge.kind-method { -fx-background-color: -jl-badge-method; }
+.jl-badge.kind-field { -fx-background-color: -jl-badge-field; }
+.jl-badge.kind-string { -fx-background-color: -jl-badge-string; }
+
+.jl-chip { -fx-font-size: ${font-caption}px; -fx-background-radius: ${pill}; -fx-background-color: -color-neutral-muted; -fx-padding: 2 ${s2} 2 ${s2}; -fx-text-fill: -color-fg-default; }
+.jl-chip.info { -fx-background-color: -color-accent-subtle; -fx-text-fill: -color-accent-fg; }
+.jl-chip.success { -fx-background-color: -color-success-subtle; -fx-text-fill: -color-success-fg; }
+.jl-chip.warning { -fx-background-color: -color-warning-subtle; -fx-text-fill: -color-warning-fg; }
+.jl-chip.danger { -fx-background-color: -color-danger-subtle; -fx-text-fill: -color-danger-fg; }
+
+.jl-keys { -fx-spacing: 2; -fx-alignment: center; }
+.jl-keycap { -fx-font-size: ${font-caption}px; -fx-text-fill: -color-fg-muted; -fx-padding: 0 5 0 5; -fx-min-height: 18; -fx-background-color: -color-border-muted, -color-bg-overlay; -fx-background-insets: 0, 1; -fx-background-radius: ${s1}, 3; }
+
+/* ---------------------------------------------------------------- buttons */
+
+.button, .menu-button, .toggle-button {
+  -color-button-bg: -color-bg-overlay; -color-button-fg: -color-fg-default; -color-button-border: -color-border-default;
+  -color-button-bg-hover: -jl-hover; -color-button-fg-hover: -color-button-fg; -color-button-border-hover: -color-button-border;
+  -color-button-bg-focused: -color-button-bg; -color-button-fg-focused: -color-button-fg; -color-button-border-focused: -color-button-border;
+  -color-button-bg-pressed: -jl-pressed; -color-button-fg-pressed: -color-button-fg; -color-button-border-pressed: -color-button-border;
+  -color-button-bg-selected: -jl-selection; -color-button-fg-selected: -color-fg-default;
+  -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-max-height: ${row};
+  -fx-padding: 0 ${s3} 0 ${s3}; -fx-graphic-text-gap: ${s2}; -fx-effect: none;
+  -fx-background-color: -color-button-border, -color-button-bg; -fx-background-insets: 0, 1; -fx-background-radius: ${r-control}, ${r-control-in};
+  -fx-text-fill: -color-button-fg;
+}
+.button:hover, .menu-button:hover, .toggle-button:hover { -fx-opacity: 1; -fx-background-color: -color-button-border-hover, -color-button-bg-hover; }
+.button:armed, .button:focused:armed, .menu-button:armed, .menu-button:focused:armed, .menu-button:showing, .menu-button:focused:showing, .toggle-button:armed {
+  -fx-background-color: -color-button-border-pressed, -color-button-bg-pressed;
+}
+.toggle-button:selected, .toggle-button:selected:focused, .toggle-button:selected:hover {
+  -fx-background-color: -color-button-bg-selected, -color-button-bg-selected; -fx-text-fill: -color-button-fg-selected;
+}
+.button:focus-visible, .button:focus-visible:hover, .menu-button:focus-visible, .menu-button:focus-visible:hover, .toggle-button:focus-visible, .toggle-button:focus-visible:hover {
+  -fx-background-color: -color-accent-emphasis, -color-button-border, -color-button-bg;
+  -fx-background-insets: -2, 0, 1; -fx-background-radius: ${r-control-ring}, ${r-control}, ${r-control-in};
+}
+.button:disabled, .menu-button:disabled, .toggle-button:disabled { -fx-opacity: 0.4; }
+
+.button.accent {
+  -color-button-bg: -color-accent-emphasis; -color-button-fg: -color-fg-emphasis; -color-button-border: -color-accent-emphasis;
+  -color-button-bg-hover: -jl-accent-hover; -color-button-fg-hover: -color-fg-emphasis; -color-button-border-hover: -jl-accent-hover;
+  -color-button-bg-focused: -color-accent-emphasis; -color-button-fg-focused: -color-fg-emphasis; -color-button-border-focused: -color-accent-emphasis;
+  -color-button-bg-pressed: -jl-accent-hover; -color-button-fg-pressed: -color-fg-emphasis; -color-button-border-pressed: -jl-accent-hover;
+}
+.button.danger {
+  -color-button-bg: -color-danger-subtle; -color-button-fg: -color-danger-fg; -color-button-border: -color-danger-fg;
+  -color-button-bg-hover: -color-danger-fg; -color-button-fg-hover: -color-bg-default; -color-button-border-hover: -color-danger-fg;
+  -color-button-bg-focused: -color-danger-subtle; -color-button-fg-focused: -color-danger-fg; -color-button-border-focused: -color-danger-fg;
+  -color-button-bg-pressed: -color-danger-fg; -color-button-fg-pressed: -color-bg-default; -color-button-border-pressed: -color-danger-fg;
+}
+/* A filled button has no darker fill of its own, so it gives way a little when it is pressed. */
+.button.accent:armed, .button.accent:hover:armed, .button.danger:armed, .button.danger:hover:armed { -fx-opacity: 0.75; }
+/* The ring around a filled button needs a gap, or it disappears into the fill. */
+.button.accent:focus-visible, .button.accent:focus-visible:hover, .button.danger:focus-visible, .button.danger:focus-visible:hover {
+  -fx-background-color: -color-accent-emphasis, -color-bg-default, -color-button-border, -color-button-bg;
+  -fx-background-insets: -4, -2, 0, 1; -fx-background-radius: ${s3}, ${r-control-ring}, ${r-control}, ${r-control-in};
+}
+.button.flat, .menu-button.flat, .toggle-button.flat {
+  -color-button-bg: transparent; -color-button-fg: -color-fg-default; -color-button-border: transparent;
+  -color-button-bg-hover: -jl-hover; -color-button-fg-hover: -color-fg-default; -color-button-border-hover: -jl-hover;
+  -color-button-bg-focused: transparent; -color-button-fg-focused: -color-fg-default; -color-button-border-focused: transparent;
+  -color-button-bg-pressed: -jl-pressed; -color-button-fg-pressed: -color-fg-default; -color-button-border-pressed: -jl-pressed;
+  -fx-background-insets: 0; -fx-background-radius: ${r-row};
+}
+.button.flat:hover { -fx-underline: false; }
+/* Quiet and icon buttons sit close together, so their ring is inside. */
+.button.flat:focus-visible, .button.flat:focus-visible:hover, .menu-button.flat:focus-visible, .menu-button.flat:focus-visible:hover, .toggle-button.flat:focus-visible, .toggle-button.flat:focus-visible:hover {
+  -fx-background-color: -color-accent-emphasis, -color-bg-default; -fx-background-insets: 0, 2; -fx-background-radius: ${r-row}, ${s1};
+}
+.toggle-button.flat:selected:focus-visible { -fx-background-color: -color-accent-emphasis, -color-button-bg-selected; }
+.button.button-icon, .menu-button.button-icon, .toggle-button.button-icon {
+  -fx-min-width: ${row}; -fx-pref-width: ${row}; -fx-max-width: ${row}; -fx-padding: 0; -fx-alignment: center;
+}
+.toggle-button.button-icon:selected > .jl-icon > .shape { -fx-stroke: -jl-icon-active; }
+
+.menu-button > .label { -fx-padding: 0; -fx-graphic-text-gap: ${s2}; }
+.menu-button > .arrow-button { -fx-padding: 0 2 0 ${s2}; }
+.menu-button > .arrow-button > .arrow { -fx-background-color: -jl-icon-muted; }
+.menu-button.button-icon > .arrow-button, .menu-button.button-icon > .arrow-button > .arrow { -fx-padding: 0; -fx-min-width: 0; -fx-pref-width: 0; -fx-max-width: 0; -fx-shape: null; }
+.menu-button.button-icon > .label { -fx-alignment: center; -fx-min-width: ${row}; -fx-pref-width: ${row}; }
+
+/* An action that can't run now: dimmed, still reachable, and it says why. */
+.button:unavailable, .menu-button:unavailable, .toggle-button:unavailable { -fx-opacity: 0.4; }
+.button:unavailable:hover, .menu-button:unavailable:hover, .toggle-button:unavailable:hover { -fx-opacity: 0.4; }
+
+.button.jl-link { -fx-background-color: transparent; -fx-text-fill: -color-accent-fg; -fx-padding: 0 ${s1} 0 ${s1}; -fx-cursor: hand; }
+.button.jl-link:hover { -fx-underline: true; }
+.button.jl-link:focus-visible, .button.jl-link:focus-visible:hover { -fx-background-color: -color-accent-emphasis, -color-bg-default; -fx-background-insets: 2 0 2 0, 4 2 4 2; -fx-background-radius: ${s1}, 2; }
+
+/* ---------------------------------------------------------------- choice bars: segments and kinds */
+
+.jl-segments { -fx-background-color: -color-border-muted, -color-bg-inset; -fx-background-insets: 0, 1; -fx-background-radius: ${r-control}, ${r-control-in}; -fx-padding: 2; -fx-spacing: 2; -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-max-height: ${row}; }
+.jl-segments > .toggle-button { -fx-min-height: ${row-segment}; -fx-pref-height: ${row-segment}; -fx-max-height: ${row-segment}; -fx-text-fill: -color-fg-muted; -fx-background-radius: ${r-row}, ${s1}; -fx-padding: 0 ${s3} 0 ${s3}; }
+.jl-segments > .toggle-button:hover { -fx-text-fill: -color-fg-default; }
+.jl-segments > .toggle-button:selected { -fx-text-fill: -color-fg-default; }
+
+.jl-pictures { -fx-hgap: ${s2}; -fx-vgap: ${s2}; }
+.jl-pictures > .toggle-button { -fx-padding: ${s2}; -fx-text-fill: -color-fg-muted; -fx-min-height: 0; -fx-pref-height: -1; -fx-max-height: -1; }
+.jl-pictures > .toggle-button:hover, .jl-pictures > .toggle-button:selected { -fx-text-fill: -color-fg-default; }
+
+.jl-kinds { -fx-spacing: ${s1}; -fx-hgap: ${s1}; -fx-vgap: ${s1}; }
+.jl-kinds > .toggle-button { -fx-background-radius: ${pill}; -fx-text-fill: -color-fg-muted; -fx-padding: 0 ${s3} 0 ${s3}; }
+.jl-kinds > .toggle-button:hover { -fx-text-fill: -color-fg-default; }
+.jl-kinds > .toggle-button:selected { -fx-text-fill: -color-fg-default; }
+.jl-kinds > .toggle-button:focus-visible { -fx-background-radius: ${pill}; }
+.jl-kinds .jl-count { -fx-text-fill: -color-fg-muted; -fx-font-size: ${font-caption}px; }
+.jl-kinds > .toggle-button:selected .jl-count { -fx-text-fill: -jl-text-muted-on-selection; }
+
+/* ---------------------------------------------------------------- fields */
+
+.text-input {
+  -color-input-bg: -jl-editor-bg; -color-input-border: -color-border-default; -color-input-bg-focused: -jl-editor-bg; -color-input-border-focused: -color-accent-emphasis;
+  -color-input-bg-highlight: -jl-syn-selection; -color-input-fg-highlight: -color-fg-default;
+  -fx-background-insets: 0, 1; -fx-background-radius: ${r-control}, ${r-control-in}; -fx-padding: 0 ${s2} 0 ${s2};
+  -fx-prompt-text-fill: -color-fg-muted;
+}
+.text-input:focused { -fx-background-insets: 0, 2; -fx-background-radius: ${r-control}, ${r-row}; -fx-prompt-text-fill: -color-fg-muted; }
+.text-input:invalid, .text-input:invalid:focused { -fx-background-color: -color-danger-fg, -color-input-bg; -fx-background-insets: 0, 2; -fx-background-radius: ${r-control}, ${r-row}; }
+.text-field { -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-max-height: ${row}; }
+.text-area { -fx-padding: 2; }
+.custom-text-field:left-node-visible { -fx-padding: 0 ${s2} 0 0; }
+.custom-text-field:left-node-visible .left-pane { -fx-padding: 0 ${s1} 0 ${s2}; }
+.custom-text-field:right-node-visible { -fx-padding: 0 0 0 ${s2}; }
+.custom-text-field:left-node-visible:right-node-visible { -fx-padding: 0; }
+.custom-text-field:right-node-visible .right-pane { -fx-padding: 0 3 0 ${s1}; }
+.jl-field-tools { -fx-alignment: center-right; -fx-spacing: 2; }
+.jl-field-tools .button-icon { -fx-min-width: ${row-tool}; -fx-pref-width: ${row-tool}; -fx-max-width: ${row-tool}; -fx-min-height: ${row-tool}; -fx-pref-height: ${row-tool}; -fx-max-height: ${row-tool}; -fx-background-radius: ${s1}; -fx-cursor: hand; }
+
+.combo-box-base { -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-max-height: ${row}; -fx-background-insets: 0, 1; -fx-background-radius: ${r-control}, ${r-control-in}; -fx-background-color: -color-border-default, -color-bg-overlay; }
+.combo-box-base:focused { -fx-background-color: -color-border-default, -color-bg-overlay; }
+.combo-box-base:hover, .combo-box-base:showing { -fx-background-color: -color-border-default, -jl-hover; }
+.combo-box-base:focus-visible { -fx-background-color: -color-accent-emphasis, -color-border-default, -color-bg-overlay; -fx-background-insets: -2, 0, 1; -fx-background-radius: ${r-control-ring}, ${r-control}, ${r-control-in}; }
+.combo-box-base > .arrow-button { -fx-padding: 0 ${s3} 0 ${s1}; }
+.combo-box-base > .arrow-button > .arrow { -fx-background-color: -jl-icon-muted; }
+.combo-box > .list-cell { -fx-padding: 0 ${s1} 0 ${s3}; }
+.combo-box-popup > .list-view { -fx-background-color: -color-border-default, -color-bg-overlay; -fx-background-insets: 0, 1; -fx-background-radius: ${r-popup}, ${r-popup-in}; -fx-padding: ${s1}; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell { -fx-padding: 0 ${s2} 0 ${s2}; -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-background-radius: ${r-row}; -fx-background-color: transparent; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover { -fx-background-color: -jl-hover; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected { -fx-background-color: -jl-selection; }
+
+.spinner { -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-max-height: ${row}; -fx-background-radius: ${r-control}; -fx-border-radius: ${r-control-in}; -fx-border-color: -color-border-default; -fx-background-color: -jl-editor-bg; }
+.spinner:focused, .spinner:contains-focus { -fx-border-color: -color-accent-emphasis; -fx-border-width: 2; -fx-padding: -1; }
+.spinner > .text-field, .spinner > .text-field:focused { -fx-background-color: transparent; -fx-min-height: ${row-in}; -fx-pref-height: ${row-in}; -fx-max-height: ${row-in}; -fx-padding: 0 ${s2} 0 ${s3}; -fx-alignment: center-right; }
+.spinner > .increment-arrow-button, .spinner > .decrement-arrow-button { -fx-padding: 0 ${s2} 0 ${s2}; -fx-background-color: transparent; }
+.spinner > .increment-arrow-button { -fx-background-radius: 0 ${r-row} 0 0; }
+.spinner > .decrement-arrow-button { -fx-background-radius: 0 0 ${r-row} 0; }
+.spinner > .increment-arrow-button:hover, .spinner > .decrement-arrow-button:hover { -fx-background-color: -jl-hover; }
+.spinner > .increment-arrow-button > .increment-arrow, .spinner > .decrement-arrow-button > .decrement-arrow { -fx-background-color: -jl-icon; }
+
+.check-box { -fx-alignment: center-left; -fx-label-padding: 0 0 0 ${s2}; -fx-min-height: ${row}; }
+.check-box > .box { -fx-background-color: -jl-icon-muted, -color-bg-default; -fx-background-insets: 0, 1; }
+.check-box > .box:hover { -fx-background-color: -jl-icon, -jl-hover; }
+.check-box:selected > .box { -fx-background-color: -color-accent-emphasis, -color-accent-emphasis; }
+.check-box:focus-visible > .box { -fx-background-color: -color-accent-emphasis, -color-bg-default, -jl-icon-muted, -color-bg-default; -fx-background-insets: -4, -2, 0, 1; -fx-background-radius: ${r-control}, ${r-row}, ${s1}, 3; }
+.check-box:selected:focus-visible > .box { -fx-background-color: -color-accent-emphasis, -color-bg-default, -color-accent-emphasis, -color-accent-emphasis; }
+
+.toggle-switch { -fx-thumb-move-animation-time: 120; }
+/* The label is outside, in the form row; an empty one must not push the switch off the edge. */
+.toggle-switch > .label-container > .label, .toggle-switch:right > .label-container > .label { -fx-padding: 0; }
+.toggle-switch > .thumb { -fx-background-color: -jl-icon; -fx-background-insets: 4; -fx-padding: 9; -fx-opacity: 1; }
+.toggle-switch > .thumb-area { -fx-background-color: -jl-icon-muted, -color-bg-default; -fx-background-radius: 9; -fx-padding: 9 16 9 16; }
+.toggle-switch:hover > .thumb-area { -fx-background-color: -jl-icon, -jl-hover; }
+.toggle-switch:selected > .thumb { -fx-background-color: -color-fg-emphasis; }
+.toggle-switch:selected > .thumb-area { -fx-background-color: -color-accent-emphasis, -color-accent-emphasis; }
+.toggle-switch:focus-visible > .thumb-area { -fx-background-color: -color-accent-emphasis, -color-bg-default, -jl-icon-muted, -color-bg-default; -fx-background-insets: -4, -2, 0, 1; -fx-background-radius: 13, 11, 9, 8; }
+.toggle-switch:selected:focus-visible > .thumb-area { -fx-background-color: -color-accent-emphasis, -color-bg-default, -color-accent-emphasis, -color-accent-emphasis; }
+
+.jl-form-row { -fx-alignment: center-left; -fx-spacing: ${s6}; -fx-padding: ${s2} ${s3} ${s2} ${s3}; -fx-min-height: 44; -fx-background-radius: ${r-control}; }
+.jl-form-row:hover { -fx-background-color: -jl-hover; }
+.jl-form-text { -fx-alignment: center-left; -fx-spacing: 2; }
+.jl-key-field { -fx-alignment: center; -fx-min-height: 56; -fx-background-color: -color-border-default, -color-bg-inset; -fx-background-insets: 0, 1; -fx-background-radius: ${r-control}, ${r-control-in}; -fx-cursor: hand; }
+.jl-key-field:focused { -fx-background-color: -color-accent-emphasis, -color-bg-inset; -fx-background-insets: 0, 2; -fx-background-radius: ${r-control}, ${r-row}; }
+
+.jl-settings-bar { -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: ${s3}; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-settings-bar > .custom-text-field { -fx-min-width: 100; -fx-pref-width: 480; }
+.jl-settings-pages { -fx-min-width: 200; -fx-pref-width: 200; -fx-max-width: 200; -fx-padding: ${s2}; -fx-border-color: transparent -color-border-muted transparent transparent; -fx-border-width: 0 1 0 0; }
+.jl-settings { -fx-spacing: ${s6}; -fx-padding: ${s4} ${s4} ${s6} ${s4}; }
+.jl-settings-page { -fx-spacing: ${s3}; -fx-max-width: 760; }
+.jl-settings-page > .jl-page { -fx-padding: 0 ${s3} 0 ${s3}; }
+.jl-settings-page .text-field { -fx-pref-width: 300; }
+.jl-settings-page .spinner .text-field { -fx-pref-width: -1; }
+.jl-settings-tools { -fx-alignment: center-right; -fx-spacing: ${s2}; }
+.jl-shortcut { -fx-spacing: ${s3}; }
+
+/* ---------------------------------------------------------------- lists and trees */
+
+.jl-rows {
+  -color-cell-bg: transparent; -color-cell-bg-odd: transparent; -color-cell-border: transparent; -color-cell-fg: -color-fg-default;
+  -color-cell-bg-selected: -jl-selection-inactive; -color-cell-fg-selected: -color-fg-default; -color-cell-bg-selected-focused: -jl-selection; -color-cell-fg-selected-focused: -color-fg-default;
+  -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-width: 0; -fx-padding: ${s1}; -fx-fixed-cell-size: ${row};
+}
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .indexed-cell { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: ${r-row}; -fx-border-width: 0; -fx-padding: 0 ${s2} 0 ${s2}; }
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .tree-cell { -fx-padding: 0 ${s2} 0 ${s1}; -fx-indent: ${s4}; }
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .tree-cell > .tree-disclosure-node { -fx-padding: 0; -fx-min-width: 20; -fx-pref-width: 20; -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-alignment: center; -fx-cursor: hand; }
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .tree-cell > .tree-disclosure-node > .arrow { -fx-background-color: -jl-icon-muted; }
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .tree-cell > .tree-disclosure-node:hover > .arrow { -fx-background-color: -jl-icon; }
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .indexed-cell:filled:hover { -fx-background-color: -jl-hover; }
+.jl-rows > .virtual-flow > .clipped-container > .sheet > .indexed-cell:filled:selected { -fx-background-color: -jl-selection-inactive; }
+.jl-rows:focused > .virtual-flow > .clipped-container > .sheet > .indexed-cell:filled:selected { -fx-background-color: -jl-selection; }
+.jl-rows:focus-visible > .virtual-flow > .clipped-container > .sheet > .indexed-cell:filled:focused { -fx-background-color: -color-accent-emphasis, -jl-selection; -fx-background-insets: 0, 2; -fx-background-radius: ${r-row}, ${s1}; }
+
+.jl-row > .jl-row-name, .jl-row > .jl-row-piece { -fx-text-fill: -color-fg-default; }
+.jl-row > .jl-row-detail { -fx-text-fill: -color-fg-muted; }
+.jl-row > .jl-row-count { -fx-text-fill: -color-fg-muted; -fx-font-size: ${font-caption}px; }
+.jl-row.dim > .jl-row-name { -fx-text-fill: -color-fg-muted; -fx-font-style: italic; }
+.jl-row.heading > .jl-row-name { -fx-font-family: "${font-text} SemiBold"; -fx-text-fill: -color-fg-muted; }
+.jl-row > .jl-row-line { -fx-font-family: "${font-code}"; -fx-text-fill: -color-fg-muted; -fx-alignment: center-right; }
+.jl-row > .jl-match { -fx-text-fill: -jl-match-fg; -fx-background-color: -jl-match-bg; -fx-background-radius: 3; }
+.jl-rows:focused .indexed-cell:selected .jl-row-detail, .jl-rows:focused .indexed-cell:selected .jl-row-count, .jl-rows:focused .indexed-cell:selected .jl-row-line { -fx-text-fill: -jl-text-muted-on-selection; }
+.jl-more { -fx-alignment: center-left; -fx-spacing: ${s1}; -fx-padding: 0 ${s3} 0 ${s3}; -fx-min-height: ${row}; }
+
+.scroll-bar, .scroll-bar:hover, .scroll-bar:pressed { -fx-background-color: transparent; -fx-opacity: 1; }
+.scroll-bar:vertical { -fx-pref-width: 10; }
+.scroll-bar:horizontal { -fx-pref-height: 10; }
+/* The buttons are not shown, but JavaFX makes the handle at least 1.5 times as long as they are wide. */
+.scroll-bar:vertical > .increment-button, .scroll-bar:vertical > .decrement-button { -fx-pref-width: 20; }
+.scroll-bar:horizontal > .increment-button, .scroll-bar:horizontal > .decrement-button { -fx-pref-height: 20; }
+.scroll-bar > .thumb { -fx-background-color: -jl-scroll-thumb; -fx-background-insets: 2; -fx-background-radius: ${r-row}; }
+.scroll-bar > .thumb:hover, .scroll-bar > .thumb:pressed { -fx-background-color: -jl-scroll-thumb-hover; }
+.scroll-pane { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; -fx-border-width: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+
+/* ---------------------------------------------------------------- tabs, breadcrumbs, headers */
+
+.jl-tabs { -fx-background-color: -color-border-muted, -color-bg-inset; -fx-background-insets: 0, 0 0 1 0; }
+.jl-tab { -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s2} 0 ${s3}; -fx-min-height: ${bar}; -fx-pref-height: ${bar}; -fx-max-height: ${bar}; -fx-background-color: transparent; -fx-max-width: 260; }
+.jl-tab > .label { -fx-text-fill: -color-fg-muted; }
+.jl-tab > .jl-tab-detail { -fx-text-fill: -color-fg-subtle; -fx-font-size: ${font-caption}px; }
+.jl-tab:hover { -fx-background-color: -jl-hover; -fx-background-insets: 0 0 1 0; }
+.jl-tab:hover > .jl-tab-name { -fx-text-fill: -color-fg-default; }
+.jl-tab:selected { -fx-background-color: -color-accent-emphasis, -jl-editor-bg; -fx-background-insets: 0, 0 0 2 0; }
+.jl-tab:selected > .jl-tab-name { -fx-text-fill: -color-fg-default; }
+.jl-tab:preview > .jl-tab-name { -fx-font-style: italic; }
+.jl-tabs:unfocused-group .jl-tab:selected { -fx-background-color: -jl-icon-muted, -jl-editor-bg; }
+.jl-tabs > * > .jl-tab:focus-visible, .jl-tab:focus-visible { -fx-background-color: -color-accent-emphasis, -jl-editor-bg; -fx-background-insets: 0, 2; }
+.jl-tab:drop-before { -fx-border-color: transparent transparent transparent -color-accent-emphasis; -fx-border-width: 0 0 0 2; }
+.jl-tab:drop-after { -fx-border-color: transparent -color-accent-emphasis transparent transparent; -fx-border-width: 0 2 0 0; }
+.jl-tab > .button-icon { -fx-min-width: 18; -fx-pref-width: 18; -fx-max-width: 18; -fx-min-height: 18; -fx-pref-height: 18; -fx-max-height: 18; -fx-background-radius: ${s1}; }
+.jl-tab-tools { -fx-alignment: center; -fx-padding: 0 ${s1} 0 ${s1}; -fx-spacing: 2; }
+
+.jl-crumbs > .button { -fx-min-height: 22; -fx-pref-height: 22; -fx-max-height: 22; -fx-text-fill: -color-fg-muted; -fx-padding: 0 ${s1} 0 ${s1}; -fx-background-radius: ${s1}; }
+.jl-crumbs > .button:hover { -fx-text-fill: -color-fg-default; }
+.jl-crumbs > .button.current { -fx-text-fill: -color-fg-default; }
+
+/* Where a dragged tab will go. */
+.jl-drop-mark { -fx-background-color: -color-accent-emphasis; -fx-opacity: 0.2; }
+
+.jl-editor-header { -fx-min-height: ${bar}; -fx-pref-height: ${bar}; -fx-max-height: ${bar}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s2} 0 ${s2}; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-find-bar { -fx-min-height: ${bar}; -fx-alignment: center-left; -fx-spacing: ${s1}; -fx-padding: ${s1} ${s1} ${s1} ${s2}; -fx-background-color: -color-bg-default; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-find-bar > .custom-text-field { -fx-min-width: 160; -fx-pref-width: 360; }
+.jl-find-bar > .label { -fx-text-fill: -color-fg-muted; -fx-padding: 0 ${s1} 0 ${s1}; }
+/* The Search panel: the question in two rows, a line about the results, the results with their code. */
+.jl-search-head { -fx-spacing: ${s1}; -fx-padding: ${s1} 0 ${s1} 0; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-search-row { -fx-min-height: ${row}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s2} 0 ${s2}; }
+.jl-search-row > .custom-text-field { -fx-min-width: 160; }
+.jl-search-summary { -fx-font-size: ${font-caption}px; }
+.jl-search-scope { -fx-max-width: 220; }
+.jl-search-go { -fx-min-width: 72; }
+.jl-preview-head { -fx-min-height: ${row}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s1} 0 ${s3}; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-picture { -fx-padding: ${s6}; -fx-background-color: -jl-editor-bg; }
+
+.jl-panel-header { -fx-min-height: ${bar}; -fx-pref-height: ${bar}; -fx-max-height: ${bar}; -fx-alignment: center-left; -fx-padding: 0 ${s1} 0 ${s3}; -fx-spacing: 2; }
+.jl-panel-header > .jl-count { -fx-text-fill: -color-fg-muted; -fx-font-size: ${font-caption}px; -fx-padding: 0 0 0 ${s1}; }
+
+/* ---------------------------------------------------------------- menus and popups */
+
+.context-menu { -fx-background-color: -color-border-default, -color-bg-overlay; -fx-background-insets: 0, 1; -fx-background-radius: ${r-popup}, ${r-popup-in}; -fx-padding: ${s1}; -fx-effect: dropshadow(three-pass-box, -color-shadow-default, 12, 0.2, 0, 3); }
+.menu-item { -fx-background-color: transparent; -fx-background-radius: ${r-row}; -fx-padding: 5 ${s3} 5 ${s2}; }
+.menu-item:focused { -fx-background-color: -jl-selection; }
+.menu-item > .graphic-container { -fx-padding: 0 ${s2} 0 0; -fx-min-width: ${s6}; }
+.menu-item > .left-container { -fx-padding: 0 ${s2} 0 0; }
+.menu-item > .label { -fx-padding: 0 ${s6} 0 0; }
+.menu-item > .right-container { -fx-padding: 0; }
+.menu-item .accelerator-text { -fx-text-fill: -color-fg-muted; -fx-font-size: ${font-caption}px; -fx-padding: 0; }
+.menu-item:focused .accelerator-text { -fx-text-fill: -jl-text-muted-on-selection; }
+.jl-unavailable > .label, .jl-unavailable .accelerator-text, .jl-unavailable > .graphic-container { -fx-opacity: 0.4; }
+.jl-unavailable:focused { -fx-background-color: -jl-hover; }
+.jl-menu-section, .jl-menu-section:disabled { -fx-padding: ${s1} ${s2} 2 ${s2}; -fx-opacity: 1; -fx-background-color: transparent; }
+.jl-menu-section > .label, .jl-menu-section:focused > .label { -fx-font-family: "${font-text} SemiBold"; -fx-font-size: ${font-body}px; -fx-text-fill: -color-fg-muted; }
+.menu-bar { -fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0; }
+.menu-bar > .container { -fx-padding: 0; }
+.menu-bar > .container > .menu-button { -fx-min-height: ${row}; -fx-pref-height: ${row}; -fx-max-height: ${row}; -fx-background-radius: ${r-row}; -fx-background-insets: 0; -fx-padding: 0 ${s2} 0 ${s2}; -fx-background-color: transparent; }
+.menu-bar > .container > .menu-button:hover, .menu-bar > .container > .menu-button:focused, .menu-bar > .container > .menu-button:showing { -fx-background-color: -jl-pressed; -fx-background-insets: 0; }
+
+.tooltip { -fx-background-color: -color-border-default, -color-bg-overlay; -fx-background-insets: 0, 1; -fx-background-radius: ${r-control}, ${r-control-in}; -fx-text-fill: -color-fg-default; -fx-font-size: ${font-caption}px; -fx-font-family: "${font-text}"; -fx-padding: 5 ${s2} 5 ${s2}; -fx-opacity: 1; -fx-effect: dropshadow(three-pass-box, -color-shadow-default, 8, 0.2, 0, 2); }
+
+.jl-popup { -fx-background-color: -color-border-default, -color-bg-overlay; -fx-background-insets: 0, 1; -fx-background-radius: ${r-popup}, ${r-popup-in}; -fx-effect: dropshadow(three-pass-box, -color-shadow-default, 16, 0.2, 0, 4); }
+/* The part of the file on screen, over the minimap. */
+.jl-minimap-window { -fx-background-color: -jl-text; -fx-opacity: 0.12; }
+.jl-info-card { -fx-max-width: ${card-width}; -fx-padding: ${s2} ${s3} ${s2} ${s3}; -fx-spacing: ${s2}; }
+.jl-chooser { -fx-padding: ${s2}; -fx-spacing: ${s1}; }
+/* The keys go through the box above, so the list looks focused although it isn't. */
+.jl-chooser .jl-rows > .virtual-flow > .clipped-container > .sheet > .indexed-cell:filled:selected { -fx-background-color: -jl-selection; }
+.jl-chooser .indexed-cell:selected .jl-row-detail, .jl-chooser .indexed-cell:selected .jl-row-count { -fx-text-fill: -jl-text-muted-on-selection; }
+.jl-prompt { -fx-padding: ${s3}; -fx-spacing: ${s2}; }
+.jl-popup-head { -fx-min-height: ${row}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s1} 0 ${s1}; }
+.jl-chooser .jl-search-row { -fx-padding: 0; }
+.jl-key-hint { -fx-alignment: center-left; -fx-spacing: ${s1}; -fx-padding: 0 ${s2} 0 0; }
+.jl-chooser-hints { -fx-alignment: center-left; -fx-spacing: ${s1}; -fx-padding: ${s1} ${s1} 0 ${s1}; }
+
+/* ---------------------------------------------------------------- messages */
+
+.jl-info-bar { -fx-min-height: ${bar}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: ${s1} ${s1} ${s1} ${s3}; -fx-background-color: -color-accent-subtle; }
+.jl-info-bar.success { -fx-background-color: -color-success-subtle; }
+.jl-info-bar.warning { -fx-background-color: -color-warning-subtle; }
+.jl-info-bar.danger { -fx-background-color: -color-danger-subtle; }
+
+.jl-toasts { -fx-alignment: bottom-right; -fx-padding: ${s6}; -fx-spacing: ${s2}; }
+.jl-toast { -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: ${s2} ${s2} ${s2} ${s3}; -fx-min-height: 44; -fx-max-width: 420; -fx-pref-width: 420; }
+
+.jl-scrim { -fx-background-color: -jl-scrim; }
+.jl-dialog { -fx-padding: ${s6}; -fx-spacing: ${s4}; -fx-min-width: 420; -fx-max-width: 560; }
+.jl-dialog .jl-form-row, .jl-dialog .jl-form-row:hover { -fx-padding: ${s1} 0 ${s1} 0; -fx-background-color: transparent; }
+.jl-dialog-buttons { -fx-alignment: center-right; -fx-spacing: ${s2}; }
+
+.jl-state { -fx-alignment: center; -fx-spacing: ${s3}; -fx-padding: ${s6}; }
+.jl-state > .label { -fx-text-fill: -color-fg-muted; -fx-alignment: center; -fx-wrap-text: true; -fx-text-alignment: center; -fx-max-width: 420; }
+.jl-state.danger > .label { -fx-text-fill: -color-fg-default; }
+.jl-state.danger > .jl-caption { -fx-text-fill: -color-fg-muted; }
+
+/* ---------------------------------------------------------------- progress and status bar */
+
+.progress-bar { -color-progress-bar-track: -jl-progress-track; -fx-min-height: 4; -fx-pref-height: 4; -fx-max-height: 4; }
+.progress-bar > .track { -fx-background-radius: 2; }
+.progress-bar > .bar { -fx-background-radius: 2; -fx-padding: 2; }
+.jl-progress { -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-min-height: ${row}; }
+
+.jl-status-bar { -fx-min-height: ${status-bar}; -fx-pref-height: ${status-bar}; -fx-max-height: ${status-bar}; -fx-alignment: center-left; -fx-background-color: -color-border-muted, -color-bg-inset; -fx-background-insets: 0, 1 0 0 0; }
+.jl-status-bar .button, .jl-status-bar .menu-button, .jl-status-bar .jl-status {
+  -fx-min-height: ${status-bar}; -fx-pref-height: ${status-bar}; -fx-max-height: ${status-bar}; -fx-font-size: ${font-caption}px; -fx-text-fill: -color-fg-muted; -fx-padding: 0 ${s2} 0 ${s2};
+  -fx-background-radius: 0; -fx-background-insets: 1 0 0 0;
+}
+.jl-status-bar .button, .jl-status-bar .menu-button { -color-button-fg: -color-fg-muted; -color-button-fg-focused: -color-fg-muted; }
+.jl-status-bar .jl-progress { -fx-min-height: ${status-bar}; }
+.jl-status-bar .jl-progress > .label { -fx-font-size: ${font-caption}px; -fx-text-fill: -color-fg-muted; }
+.jl-status-bar .button:hover, .jl-status-bar .menu-button:hover { -fx-text-fill: -color-fg-default; }
+.jl-status-bar .button:focus-visible, .jl-status-bar .menu-button:focus-visible { -fx-background-radius: 0; -fx-background-insets: 1 0 0 0, 3 2 2 2; }
+.jl-status-divider { -fx-background-color: -color-border-muted; -fx-min-width: 1; -fx-max-width: 1; -fx-min-height: 14; -fx-max-height: 14; }
+
+/* ---------------------------------------------------------------- cards */
+
+.button.jl-card { -fx-min-height: 72; -fx-pref-height: 72; -fx-max-height: 72; -fx-padding: 0 ${s4} 0 ${s4}; -fx-alignment: center-left; -fx-background-radius: ${r-popup}, ${r-popup-in}; }
+.button.jl-card:focus-visible, .button.jl-card:focus-visible:hover { -fx-background-radius: ${r-popup-ring}, ${r-popup}, ${r-popup-in}; }
+.jl-card-tile { -fx-background-color: -color-accent-subtle; -fx-background-radius: ${r-control}; -fx-min-width: ${bar}; -fx-min-height: ${bar}; -fx-max-width: ${bar}; -fx-max-height: ${bar}; }
+.jl-card-body { -fx-alignment: center-left; -fx-spacing: ${s3}; }
+.jl-drop-zone { -fx-min-height: 72; -fx-alignment: center; -fx-spacing: ${s2}; -fx-border-color: -color-border-default; -fx-border-style: segments(6, 4); -fx-border-radius: ${r-popup}; -fx-background-radius: ${r-popup}; }
+.jl-drop-zone:drop-ready { -fx-border-color: -color-accent-emphasis; -fx-background-color: -color-accent-subtle; }
+
+/* ---------------------------------------------------------------- surfaces and splitters */
+
+.jl-panel { -fx-background-color: -color-bg-default; }
+.jl-editor { -fx-background-color: -jl-editor-bg; }
+.jl-chrome { -fx-background-color: -color-bg-inset; }
+.jl-line { -fx-background-color: -color-border-muted; }
+.jl-split-grab { -fx-background-color: transparent; }
+.jl-split-grab:hover, .jl-split-grab:pressed, .jl-split-grab:focused { -fx-background-color: -color-accent-emphasis; -fx-background-insets: 0 3 0 3; }
+.jl-split-grab.level:hover, .jl-split-grab.level:pressed, .jl-split-grab.level:focused { -fx-background-insets: 3 0 3 0; }
+
+/* ---------------------------------------------------------------- workbench */
+
+.jl-title-bar { -fx-min-height: ${bar}; -fx-pref-height: ${bar}; -fx-max-height: ${bar}; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-title-bar:inactive > * { -fx-opacity: 0.7; }
+.jl-title-group { -fx-alignment: center; -fx-spacing: ${s1}; }
+/* The icon says which panels are open. */
+.jl-title-group > .toggle-button, .jl-title-group > .toggle-button:selected { -fx-background-color: transparent; }
+.jl-title-group > .toggle-button:selected > .jl-icon > .shape { -fx-stroke: -jl-icon; }
+.jl-title-group > .toggle-button:hover, .jl-title-group > .toggle-button:selected:hover { -fx-background-color: -jl-pressed; }
+.jl-title-group > .toggle-button:focus-visible, .jl-title-group > .toggle-button:focus-visible:hover, .jl-title-group > .toggle-button:selected:focus-visible, .jl-title-group > .toggle-button:selected:focus-visible:hover {
+  -fx-background-color: -color-accent-emphasis, -color-bg-default;
+}
+.button.jl-search-box { -fx-min-width: 0; -fx-min-height: ${title-box}; -fx-pref-height: ${title-box}; -fx-max-height: ${title-box}; -fx-padding: 0 ${s2} 0 ${s2}; -color-button-bg: -jl-editor-bg; }
+.jl-search-box-text { -fx-alignment: center; -fx-spacing: ${s2}; }
+.jl-window-buttons { -fx-alignment: center; }
+.jl-window-buttons > .button.button-icon { -fx-min-width: 46; -fx-pref-width: 46; -fx-max-width: 46; -fx-min-height: ${bar-in}; -fx-pref-height: ${bar-in}; -fx-max-height: ${bar-in}; -fx-background-radius: 0; }
+.jl-window-buttons > .button.button-icon:hover, .jl-window-buttons > .button.button-icon:over { -fx-background-color: -jl-hover; -fx-background-insets: 0; }
+.jl-window-buttons > .button.button-icon:armed, .jl-window-buttons > .button.button-icon:down { -fx-background-color: -jl-pressed; -fx-background-insets: 0; }
+.jl-window-buttons > .button.jl-window-close:hover, .jl-window-buttons > .button.jl-window-close:over { -fx-background-color: -color-danger-fg; }
+.jl-window-buttons > .button.jl-window-close:hover > .jl-icon > .shape, .jl-window-buttons > .button.jl-window-close:over > .jl-icon > .shape { -fx-stroke: -color-bg-default; }
+
+.jl-activity-bar { -fx-alignment: top-center; -fx-spacing: ${s1}; -fx-padding: ${s1}; -fx-border-color: transparent -color-border-muted transparent transparent; -fx-border-width: 0 1 0 0; }
+.jl-activity-line { -fx-background-color: -color-border-muted; -fx-min-height: 1; -fx-max-height: 1; -fx-min-width: ${s4}; -fx-max-width: ${s4}; }
+.jl-activity-bar > .button-icon { -fx-min-width: ${bar}; -fx-pref-width: ${bar}; -fx-max-width: ${bar}; -fx-min-height: ${bar}; -fx-pref-height: ${bar}; -fx-max-height: ${bar}; }
+/* A line at the edge says "open" as well, so it doesn't depend on the fill alone. */
+.jl-activity.toggle-button:selected, .jl-activity.toggle-button:selected:hover, .jl-activity.toggle-button:selected:focused {
+  -fx-background-color: -jl-selection-inactive, -color-accent-emphasis; -fx-background-insets: 0, 8 33 8 0; -fx-background-radius: ${r-row}, 2;
+}
+.jl-activity.toggle-button:selected:focus-visible { -fx-background-color: -color-accent-emphasis, -jl-selection-inactive; -fx-background-insets: 0, 2; -fx-background-radius: ${r-row}, ${s1}; }
+
+.jl-filter-box { -fx-padding: 0 ${s2} ${s1} ${s2}; }
+.jl-view-bar { -fx-padding: 0 ${s2} ${s1} ${s2}; -fx-spacing: ${s1}; }
+.jl-view-row { -fx-spacing: ${s1}; -fx-alignment: center-left; }
+.jl-trace-filter { -fx-min-height: ${bar}; -fx-padding: 0 ${s2} 0 ${s2}; }
+.jl-trace-head { -fx-min-height: ${bar}; -fx-spacing: ${s2}; -fx-padding: 0 ${s2} 0 ${s3}; }
+.jl-compare-bar { -fx-min-height: ${bar}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s2} 0 ${s3}; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-compare-head { -fx-min-height: ${bar}; -fx-alignment: center-left; -fx-spacing: ${s1}; -fx-padding: 0 ${s1} 0 ${s1}; }
+.jl-compare-facts { -fx-min-height: ${row}; -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 ${s3} ${s1} ${s4}; -fx-border-color: transparent transparent -color-border-muted transparent; -fx-border-width: 0 0 1 0; }
+.jl-compare-frame { -fx-border-color: -color-border-muted transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.jl-compare-status { -fx-min-height: ${status-bar}; -fx-alignment: center-left; -fx-padding: 0 ${s3} 0 ${s3}; -fx-border-color: -color-border-muted transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.jl-task-list { -fx-padding: ${s2} ${s2} ${s2} ${s3}; }
+
+.jl-welcome-page { -fx-alignment: center; -fx-padding: ${s6}; -fx-background-color: -jl-editor-bg; }
+.jl-welcome { -fx-spacing: ${s4}; -fx-max-width: 640; }
+.jl-welcome-head { -fx-alignment: center-left; -fx-spacing: ${s4}; }
+.jl-welcome-cards { -fx-spacing: ${s3}; }
+.jl-welcome-section { -fx-alignment: center-left; -fx-padding: 0 0 0 ${s3}; -fx-min-height: ${row}; }
+.jl-welcome-hint { -fx-alignment: center-left; -fx-spacing: ${s2}; -fx-padding: 0 0 0 ${s3}; }
+.jl-about { -fx-spacing: ${s2}; }
+.jl-dialog-wide { -fx-max-width: 960; }

@@ -1,0 +1,9 @@
+com.javalens.vfs.BuiltinArchiveHandlers$Ear
+com.javalens.vfs.BuiltinArchiveHandlers$Rar
+com.javalens.vfs.BuiltinArchiveHandlers$SpringBoot
+com.javalens.vfs.BuiltinArchiveHandlers$War
+com.javalens.vfs.BuiltinArchiveHandlers$Aar
+com.javalens.vfs.BuiltinArchiveHandlers$Jmod
+com.javalens.vfs.BuiltinArchiveHandlers$Kar
+com.javalens.vfs.BuiltinArchiveHandlers$Jar
+com.javalens.vfs.BuiltinArchiveHandlers$Zip

@@ -1,0 +1,12 @@
+.gradle/
+build/
+out/
+bin/
+*.iml
+.idea/
+.vscode/
+*.class
+!**/src/test/resources/**/*.class
+/bench/corpus/data/
+.DS_Store
+/build-logic/
